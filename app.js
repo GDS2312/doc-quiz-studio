@@ -126,7 +126,8 @@ function saveMasteredFcIds(arr) {
 function showToast(msg, kind = "info", actionsHtml = "") {
   const el = document.getElementById("toastBanner");
   el.className = "toast-banner" + (kind === "error" ? " error" : kind === "success" ? " success" : "");
-  el.innerHTML = `<div>${esc(msg)}</div>${actionsHtml ? `<div class="btn-row" style="margin-top:0">${actionsHtml}</div>` : ""}`;
+  const closeBtn = `<button type="button" class="btn btn-ghost btn-sm" onclick="hideToast()" aria-label="关闭提示" style="padding:3px 8px">×</button>`;
+  el.innerHTML = `<div>${esc(msg)}</div><div class="btn-row" style="margin-top:0;align-items:center">${actionsHtml}${closeBtn}</div>`;
   el.style.display = "flex";
 }
 function hideToast() {
@@ -197,23 +198,50 @@ function refreshGlobalBar() {
 function renderActiveBankBar() {
   const bar = document.getElementById("activeBankBar");
   if (!activeBank) {
-    bar.innerHTML = `<div><strong>尚未载入题库</strong> <span style="color:#4e5463">· 请在下方导入已有题库、粘贴培训资料，或先点「载入示例」体验流程。</span></div>`;
+    bar.style.display = "none";
+    bar.innerHTML = "";
     return;
   }
   const st = computeStats(activeBank);
+  bar.style.display = "flex";
   bar.innerHTML = `
-    <div>
-      <strong>当前题库：${esc(activeBank.title)}</strong>
-      <div style="font-size:12.5px;color:#4e5463;margin-top:2px">
-        共 ${st.subjectCount} 个章节 · ${st.totalQuestions} 道题目（单选 ${st.counts.single} / 多选 ${st.counts.multiple} / 判断 ${st.counts.judge}）· ${st.totalFlashcards} 张闪卡
+    <div class="active-bank-meta">
+      <div class="active-bank-title-row">
+        <span class="active-bank-pill">当前题库已就绪</span>
+        <strong style="font-size:15px">${esc(activeBank.title)}</strong>
+      </div>
+      <div class="active-bank-stats">
+        <span>共 ${st.subjectCount} 个章节</span>
+        <span>·</span>
+        <span>${st.totalQuestions} 道题目（单选 ${st.counts.single} / 多选 ${st.counts.multiple} / 判断 ${st.counts.judge}）</span>
+        <span>·</span>
+        <span>${st.totalFlashcards} 张闪卡</span>
       </div>
     </div>
     <div class="btn-row" style="margin-top:0">
-      <button class="btn btn-ghost btn-sm" onclick="switchView('edit')">核对题目与闪卡</button>
+      <button class="btn btn-ghost btn-sm" onclick="switchView('edit')">核对编辑</button>
       <button class="btn btn-secondary btn-sm" onclick="switchView('flashcard')">背闪卡</button>
-      <button class="btn btn-primary btn-sm" onclick="switchView('quiz')">开始刷题</button>
+      <button class="btn btn-primary btn-sm" onclick="switchView('quiz')">开始刷题 →</button>
     </div>
   `;
+}
+
+function switchImportTab(mode) {
+  const isPlain = mode !== "standard";
+  const panePlain = document.getElementById("panePlainDoc");
+  const paneStd = document.getElementById("paneStandard");
+  const tabDoc = document.getElementById("tabModeDoc");
+  const tabExam = document.getElementById("tabModeExam");
+  if (panePlain) panePlain.style.display = isPlain ? "block" : "none";
+  if (paneStd) paneStd.style.display = isPlain ? "none" : "block";
+  if (tabDoc) {
+    tabDoc.classList.toggle("on", isPlain);
+    tabDoc.setAttribute("aria-selected", String(isPlain));
+  }
+  if (tabExam) {
+    tabExam.classList.toggle("on", !isPlain);
+    tabExam.setAttribute("aria-selected", String(!isPlain));
+  }
 }
 
 function updateWorkflowBar(view) {
@@ -224,6 +252,7 @@ function updateWorkflowBar(view) {
 }
 
 function switchView(view) {
+  if (view !== activeView) hideToast();
   activeView = view;
   document.querySelectorAll(".nav-pill").forEach(b => {
     b.classList.toggle("on", b.dataset.view === view);
@@ -317,6 +346,7 @@ async function convertPlainDoc() {
 
 async function loadDemoJson() {
   try {
+    switchImportTab("standard");
     const res = await fetch("/api/demo");
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "加载示例失败");
@@ -337,6 +367,7 @@ async function loadDemoJson() {
 
 async function loadDemoMdExam() {
   try {
+    switchImportTab("standard");
     const res = await fetch("/api/demo");
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "加载示例失败");
@@ -349,6 +380,7 @@ async function loadDemoMdExam() {
 
 async function loadDemoPlainDoc() {
   try {
+    switchImportTab("plain");
     const res = await fetch("/api/demo");
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "加载示例失败");
@@ -450,7 +482,7 @@ function renderEditor() {
     const visible = matched.slice(0, editVisibleLimit);
     let html = `<div class="btn-row" style="margin-top:0;margin-bottom:12px;align-items:center">
       <button class="btn btn-primary btn-sm" onclick="addNewQuestion()">+ 新增一题</button>
-      <span style="font-size:12.5px;color:#4e5463">共命中 ${matched.length} 题，当前展示 ${visible.length} 题</span>
+      <span style="font-size:12.5px;color:var(--text-2)">共命中 ${matched.length} 题，当前展示 ${visible.length} 题</span>
     </div>`;
 
     visible.forEach(({ s, si, q, qi }, idx) => {
@@ -517,7 +549,7 @@ function renderEditor() {
     const visibleFc = matchedFc.slice(0, editVisibleLimit);
     let html = `<div class="btn-row" style="margin-top:0;margin-bottom:12px;align-items:center">
       <button class="btn btn-primary btn-sm" onclick="addNewFlashcard()">+ 新增一张闪卡</button>
-      <span style="font-size:12.5px;color:#4e5463">共命中 ${matchedFc.length} 张，当前展示 ${visibleFc.length} 张</span>
+      <span style="font-size:12.5px;color:var(--text-2)">共命中 ${matchedFc.length} 张，当前展示 ${visibleFc.length} 张</span>
     </div>`;
     visibleFc.forEach(({ fc, fi }, idx) => {
       const count = idx + 1;
@@ -893,7 +925,7 @@ function showQuizFeedback(ok, userAns, q) {
   fb.className = "quiz-feedback show " + (ok ? "good" : "bad");
   fb.innerHTML = `<div class="fb-title">${ok ? "回答正确" : "回答有误（已自动记入错题本）"}</div>
     <div>正确答案：<b>${esc(ansText)}</b>${ok ? "" : `（你选了 ${esc(userAns)}）`}</div>
-    ${q.explain ? `<div style="margin-top:6px;color:#4e5463">解析：${esc(q.explain)}</div>` : ""}
+    ${q.explain ? `<div class="fb-explain">解析：${esc(q.explain)}</div>` : ""}
     ${removeBtn}`;
 
   const nextBtn = document.getElementById("quizNextBtn");
@@ -952,8 +984,12 @@ function finishQuiz() {
   const el = document.getElementById("quizResultCard");
 
   let html = `<div class="res-summary">
-    <div class="big">${s.correct} / ${total}</div>
-    <div style="color:#4e5463;margin-top:6px">正确率 ${rate}% · 答对 ${s.correct} 题，答错 ${s.wrong} 题</div>
+    <div class="big">${rate}%</div>
+    <div class="res-metrics">
+      <span class="stat-pill ok">答对 ${s.correct} 题</span>
+      <span class="stat-pill bad">答错 ${s.wrong} 题</span>
+      <span class="stat-pill rate">共完成 ${total} 题</span>
+    </div>
   </div>`;
 
   if (s.wrongList.length > 0) {

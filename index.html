@@ -9,150 +9,264 @@
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand-row">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect width="24" height="24" rx="6" fill="#1f4e5f"/>
-            <path d="M7 8.5H17M7 12H14M7 15.5H11.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="16.5" cy="15.5" r="2" fill="#9fc5cf"/>
-          </svg>
-        </div>
-        <div>
-          <h1>文档一键变刷题工作台</h1>
-          <div class="brand-sub" id="globalSummary">纯浏览器端运行 · 资料不上传服务器 · 支持导入题库、资料转题、在线练习与单文件导出</div>
-        </div>
+    <div class="brand" onclick="switchView('import')" role="button" tabindex="0" title="回到导入工作台">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6.5 7.5H17.5M6.5 12H14M6.5 16.5H11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="17" cy="16.5" r="2.2" fill="#A5B4FC"/>
+        </svg>
       </div>
-      <div class="top-actions">
-        <div class="theme-group" role="group" aria-label="护眼主题切换">
-          <button type="button" class="theme-pill on" data-theme-btn="light" onclick="setThemeMode('light')" title="默认清爽白">白</button>
-          <button type="button" class="theme-pill" data-theme-btn="warm" onclick="setThemeMode('warm')" title="暖纸护眼模式">暖纸</button>
-          <button type="button" class="theme-pill" data-theme-btn="dark" onclick="setThemeMode('dark')" title="夜间深色护眼">夜间</button>
-        </div>
-        <button class="btn btn-ghost" id="btnDownloadJson" onclick="downloadNormalizedJson()" title="下载整理后的 JSON 题库文件">下载 JSON</button>
-        <button class="btn btn-primary" id="btnExportHtml" onclick="exportSingleHtml()">导出单文件 HTML</button>
+      <div class="brand-copy">
+        <h1>文档变刷题</h1>
+        <div class="brand-sub" id="globalSummary">纯浏览器端运行 · 资料不上传服务器 · 支持导入题库、资料转题、在线练习与单文件导出</div>
       </div>
     </div>
+
     <nav class="main-nav" id="mainNav" aria-label="主功能导航">
-      <button class="nav-pill on" data-view="import" onclick="switchView('import')">导入与转题</button>
-      <button class="nav-pill" data-view="edit" onclick="switchView('edit')">核对题目与闪卡</button>
-      <button class="nav-pill" data-view="quiz" onclick="switchView('quiz')">在线练习</button>
-      <button class="nav-pill" data-view="flashcard" onclick="switchView('flashcard')">闪卡记忆</button>
-      <button class="nav-pill" data-view="wrongbook" onclick="switchView('wrongbook')">错题本 (<span id="navWrongCount">0</span>)</button>
+      <button class="nav-pill on" data-view="import" onclick="switchView('import')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>导入转题</span>
+      </button>
+      <button class="nav-pill" data-view="edit" onclick="switchView('edit')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>核对编辑</span>
+      </button>
+      <button class="nav-pill" data-view="quiz" onclick="switchView('quiz')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>在线练习</span>
+      </button>
+      <button class="nav-pill" data-view="flashcard" onclick="switchView('flashcard')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>闪卡记忆</span>
+      </button>
+      <button class="nav-pill" data-view="wrongbook" onclick="switchView('wrongbook')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>错题本</span>
+        <span class="nav-badge" id="navWrongCount">0</span>
+      </button>
     </nav>
+
+    <div class="top-actions">
+      <div class="theme-group" role="group" aria-label="护眼主题切换">
+        <button type="button" class="theme-pill on" data-theme-btn="light" onclick="setThemeMode('light')" title="纯净浅色">浅色</button>
+        <button type="button" class="theme-pill" data-theme-btn="warm" onclick="setThemeMode('warm')" title="暖纸护眼模式">暖纸</button>
+        <button type="button" class="theme-pill" data-theme-btn="dark" onclick="setThemeMode('dark')" title="夜间深色护眼">夜间</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnDownloadJson" onclick="downloadNormalizedJson()" title="下载整理后的 JSON 题库文件">JSON</button>
+      <button class="btn btn-primary btn-sm" id="btnExportHtml" onclick="exportSingleHtml()" title="导出零外链单文件，发给别人双击即可离线刷题">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>导出单文件</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main class="container">
-  <!-- 清晰 3 步使用引导条 -->
-  <section class="workflow-bar" id="workflowBar" aria-label="使用步骤">
-    <button type="button" class="wf-step is-active" data-step="1" onclick="switchView('import')">
-      <span class="wf-num">1</span>
-      <span class="wf-body">
-        <span class="wf-title">1. 放入资料或题库</span>
-        <span class="wf-desc">导入已有题目，或放入培训笔记自动拆题</span>
-      </span>
-    </button>
-    <span class="wf-arrow" aria-hidden="true">→</span>
-    <button type="button" class="wf-step" data-step="2" onclick="switchView('edit')">
-      <span class="wf-num">2</span>
-      <span class="wf-body">
-        <span class="wf-title">2. 核对题目与闪卡</span>
-        <span class="wf-desc">检查题干、答案与解析，按需微调增删</span>
-      </span>
-    </button>
-    <span class="wf-arrow" aria-hidden="true">→</span>
-    <button type="button" class="wf-step" data-step="3" onclick="switchView('quiz')">
-      <span class="wf-num">3</span>
-      <span class="wf-body">
-        <span class="wf-title">3. 在线练习或导出单文件HTML</span>
-        <span class="wf-desc">本机直接刷题背卡，或导成一个 HTML 发给他人</span>
-      </span>
-    </button>
-  </section>
-
   <!-- 全局提示条 -->
   <div id="toastBanner" class="toast-banner" style="display:none"></div>
 
   <!-- 1. 导入与文档转题 -->
   <section id="viewImport" class="view-section">
-    <div class="active-bank-bar" id="activeBankBar"></div>
+    <!-- 顶部清爽 Hero -->
+    <div class="studio-hero">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>纯本地离线解析 · 资料不上传外部服务器</span>
+        </div>
+        <h2 class="hero-title">把文档、笔记或试卷，几秒变成互动刷题与闪卡</h2>
+        <p class="hero-subtitle">支持 Markdown、TXT、CSV 与 JSON 题库；自动拆分单选、多选、判断与记忆闪卡，支持一键导出离线单文件发给同事或学员直接打开练习。</p>
+      </div>
+    </div>
 
-    <div class="two-col">
-      <!-- 左侧：已有题库/试卷导入 -->
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-kicker">情况 A · 手里已经有题</span>
-          <h2>导入已有题库或试卷</h2>
-          <p class="panel-desc">适合已有完整题目和答案的文档。系统会自动识别并整理，导进来即可开始练习。</p>
+    <!-- 当前已载入题库概览条（未载入时自动隐藏，不占多余版面） -->
+    <div class="active-bank-bar" id="activeBankBar" style="display:none"></div>
+
+    <!-- 主工作区：左侧聚焦导入卡片 + 右侧快速体验与流程引导 -->
+    <div class="studio-grid">
+      <div class="panel studio-main-card">
+        <!-- 分段模式切换（聚焦单一任务，不再两张大表单挤在一起） -->
+        <div class="mode-switch-bar" role="tablist" aria-label="选择导入方式">
+          <button type="button" class="mode-tab on" id="tabModeDoc" role="tab" aria-selected="true" onclick="switchImportTab('plain')">
+            <span class="mode-tab-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="mode-tab-text">
+              <strong>普通资料自动拆题</strong>
+              <small>培训手册 / 课程笔记 / 制度表格</small>
+            </span>
+          </button>
+          <button type="button" class="mode-tab" id="tabModeExam" role="tab" aria-selected="false" onclick="switchImportTab('standard')">
+            <span class="mode-tab-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </span>
+            <span class="mode-tab-text">
+              <strong>导入已有题库或试卷</strong>
+              <small>已有题干与答案的 JSON / Markdown</small>
+            </span>
+          </button>
         </div>
 
-        <div class="drop-zone" id="dropStandard" onclick="document.getElementById('fileStandard').click()">
-          <div class="drop-title">点击选择或拖拽题目文件到这里（.json / .md / .txt）</div>
-          <div class="drop-sub">文件仅在当前电脑本地处理，不会上传到外部网络</div>
-          <input type="file" id="fileStandard" accept=".json,.md,.txt" hidden>
-        </div>
-
-        <label class="field-label" for="inputStandard">或者直接把题目内容粘贴到下方：</label>
-        <textarea id="inputStandard" class="code-area" rows="8" placeholder="示例写法：&#10;1. 稀释浓硫酸时，正确的操作是？&#10;A. 将水倒入浓硫酸&#10;B. 将浓硫酸沿器壁缓慢倒入水中&#10;答案：B&#10;解析：浓硫酸溶于水会放出大量热。"></textarea>
-
-        <details class="format-help">
-          <summary>查看支持的题目格式与写法说明（支持 #### 1 / RBA 等格式）</summary>
-          <div class="format-help-body">
-            <p><strong>1. 普通试卷文本（.md / .txt）：</strong>支持 <code>1.</code> 或 <code>#### 1</code> 编号开头，配合 <code>**题目**：</code>、<code>A. B. C. D.</code> 选项、<code>**答案**：</code>（或 <code>答案：</code>）及可选的 <code>**解析**：</code>。</p>
-            <p><strong>2. JSON 题库：</strong>兼容常见 RBA 题库 JSON 与标准 JSON（包含 <code>subjects</code>、<code>questions</code> 或内嵌 <code>flashcard</code> 题型）。</p>
+        <!-- 面板 A（默认展示）：普通资料一键拆成题和闪卡 -->
+        <div id="panePlainDoc" class="import-pane">
+          <div class="drop-zone" id="dropPlainDoc" onclick="document.getElementById('filePlainDoc').click()">
+            <div class="drop-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="drop-title">点击选择或拖拽培训资料到这里</div>
+            <div class="drop-sub">自动识别章节标题、表格、冒号定义与数值要点</div>
+            <div class="format-chips">
+              <span class="fmt-chip">.md</span>
+              <span class="fmt-chip">.txt</span>
+              <span class="fmt-chip">.csv</span>
+              <span class="fmt-chip">.tsv</span>
+            </div>
+            <input type="file" id="filePlainDoc" accept=".md,.txt,.csv,.tsv" hidden>
           </div>
-        </details>
 
-        <div class="btn-row">
-          <button class="btn btn-primary" id="btnImportStandard" onclick="importStandardText()">解析并导入题库</button>
-          <button class="btn btn-secondary" id="btnDemoJson" onclick="loadDemoJson()">载入示例题库</button>
-          <button class="btn btn-ghost" id="btnDemoMdExam" onclick="loadDemoMdExam()">载入试卷示例</button>
+          <div class="config-strip">
+            <div class="config-title-wrap">
+              <label class="field-label" for="plainDocTitle">题库名称（可选，留空自动提取标题）</label>
+              <input type="text" id="plainDocTitle" class="text-input" placeholder="例如：实验室安全规范自测">
+            </div>
+            <div class="config-types-wrap">
+              <span class="field-label">生成题型</span>
+              <div class="chip-toggle-group">
+                <label class="chip-toggle"><input type="checkbox" id="optGenFc" checked><span>闪卡</span></label>
+                <label class="chip-toggle"><input type="checkbox" id="optGenSingle" checked><span>单选</span></label>
+                <label class="chip-toggle"><input type="checkbox" id="optGenMulti" checked><span>多选</span></label>
+                <label class="chip-toggle"><input type="checkbox" id="optGenJudge" checked><span>判断</span></label>
+              </div>
+            </div>
+          </div>
+
+          <label class="field-label" for="inputPlainDoc">或者直接粘贴资料正文</label>
+          <textarea id="inputPlainDoc" class="code-area" rows="6" placeholder="直接粘贴笔记或表格即可，例如：&#10;# 安全操作培训手册&#10;## 一、基础规范&#10;- 防护要求：进入作业区必须佩戴护目镜和实验服。&#10;- 应急冲洗：化学品入眼应立即用清水持续冲洗至少 15 分钟。"></textarea>
+
+          <div class="pane-footer">
+            <details class="format-help">
+              <summary>拆题排版小技巧</summary>
+              <div class="format-help-body">
+                <p>用 <code>#</code> 写总标题、<code>##</code> 分章节；要点写成「<code>- 概念名称：具体说明</code>」或 Markdown 表格 / CSV 两列，本地规则即可稳定抽出高质量闪卡与测验题。</p>
+              </div>
+            </details>
+            <div class="pane-actions">
+              <button class="btn btn-primary btn-cta" id="btnConvertDoc" onclick="convertPlainDoc()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <span>自动生成题目与闪卡</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 面板 B：已有题库/试卷导入 -->
+        <div id="paneStandard" class="import-pane" style="display:none">
+          <div class="drop-zone" id="dropStandard" onclick="document.getElementById('fileStandard').click()">
+            <div class="drop-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14 2v6h6M12 18v-6m0 0-3 3m3-3 3 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="drop-title">点击选择或拖拽题库 / 试卷文件到这里</div>
+            <div class="drop-sub">自动识别单选、多选、判断、内嵌闪卡与解析，导进来直接开刷</div>
+            <div class="format-chips">
+              <span class="fmt-chip">.json</span>
+              <span class="fmt-chip">.md</span>
+              <span class="fmt-chip">.txt</span>
+            </div>
+            <input type="file" id="fileStandard" accept=".json,.md,.txt" hidden>
+          </div>
+
+          <label class="field-label" for="inputStandard">或者直接粘贴题目文本 / JSON 内容</label>
+          <textarea id="inputStandard" class="code-area" rows="8" placeholder="示例写法：&#10;1. 稀释浓硫酸时，正确的操作是？&#10;A. 将水倒入浓硫酸&#10;B. 将浓硫酸沿器壁缓慢倒入水中&#10;答案：B&#10;解析：浓硫酸溶于水会放出大量热。"></textarea>
+
+          <div class="pane-footer">
+            <details class="format-help">
+              <summary>查看支持的题目格式与写法说明</summary>
+              <div class="format-help-body">
+                <p><strong>1. 普通试卷文本（.md / .txt）：</strong>支持 <code>1.</code> 或 <code>#### 1</code> 编号开头，配合 <code>A. B. C. D.</code> 选项、<code>答案：</code> 及可选 <code>解析：</code>。</p>
+                <p><strong>2. JSON 题库：</strong>兼容常见 RBA 题库 JSON 与标准 JSON（包含 <code>subjects</code>、<code>questions</code> 或 <code>flashcards</code>）。</p>
+              </div>
+            </details>
+            <div class="pane-actions">
+              <button class="btn btn-primary btn-cta" id="btnImportStandard" onclick="importStandardText()">解析并导入题库</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 右侧：普通资料自动转题与闪卡 -->
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-kicker">情况 B · 只有文字资料</span>
-          <h2>普通学习资料一键拆成题和闪卡</h2>
-          <p class="panel-desc">适合培训手册、课程笔记、制度规范等纯文字内容。本地规则会自动拆章节并生成闪卡、单选和判断题。</p>
-        </div>
-
-        <div class="drop-zone" id="dropPlainDoc" onclick="document.getElementById('filePlainDoc').click()">
-          <div class="drop-title">点击选择或拖拽培训资料到这里（.md / .txt / .csv / .tsv）</div>
-          <div class="drop-sub">自动识别章节标题、Markdown/CSV 表格、术语冒号定义、数值条款与多选要点</div>
-          <input type="file" id="filePlainDoc" accept=".md,.txt,.csv,.tsv" hidden>
-        </div>
-
-        <div class="form-row-inline">
-          <div style="flex:1;min-width:210px">
-            <label class="field-label" for="plainDocTitle">题库名称（留空自动取标题）：</label>
-            <input type="text" id="plainDocTitle" class="text-input" placeholder="例如：实验室安全培训自测">
+      <!-- 右侧栏：一键体验示例 + 极简 3 步说明 -->
+      <aside class="studio-side">
+        <div class="panel side-card">
+          <div class="side-head">
+            <h3>快速体验示例</h3>
+            <span class="side-badge">一键载入</span>
           </div>
-          <div class="check-group">
-            <label><input type="checkbox" id="optGenFc" checked> 闪卡</label>
-            <label><input type="checkbox" id="optGenSingle" checked> 单选</label>
-            <label><input type="checkbox" id="optGenMulti" checked> 多选</label>
-            <label><input type="checkbox" id="optGenJudge" checked> 判断</label>
+          <p class="side-desc">手头暂时没文件？点下面任意示例，1 秒体验完整拆题、刷题和背闪卡流程。</p>
+
+          <div class="demo-list">
+            <button type="button" class="demo-card" id="btnDemoPlainDoc" onclick="loadDemoPlainDoc()">
+              <span class="demo-ico ico-indigo" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="demo-body">
+                <strong>培训手册自动拆题示例</strong>
+                <small>化学实验室安全手册 · 一键拆成题目 + 闪卡</small>
+              </span>
+              <span class="demo-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="demo-card" id="btnDemoJson" onclick="loadDemoJson()">
+              <span class="demo-ico ico-emerald" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="demo-body">
+                <strong>标准完整题库示例 (JSON)</strong>
+                <small>含多章节单选 / 多选 / 判断与配套记忆闪卡</small>
+              </span>
+              <span class="demo-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="demo-card" id="btnDemoMdExam" onclick="loadDemoMdExam()">
+              <span class="demo-ico ico-amber" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 15l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="demo-body">
+                <strong>随堂测验试卷示例 (MD)</strong>
+                <small>带题干、选项、答案与详细解析的标准文本</small>
+              </span>
+              <span class="demo-arrow" aria-hidden="true">→</span>
+            </button>
           </div>
         </div>
 
-        <label class="field-label" for="inputPlainDoc">或者直接把资料正文粘贴到下方：</label>
-        <textarea id="inputPlainDoc" class="code-area" rows="7" placeholder="示例写法：&#10;# 安全操作培训手册&#10;## 一、基础规范&#10;- 防护要求：进入作业区必须佩戴护目镜和实验服。&#10;- 应急冲洗：化学品入眼应立即用清水持续冲洗至少 15 分钟。"></textarea>
-
-        <details class="format-help">
-          <summary>怎样排版普通资料，拆题更准确？</summary>
-          <div class="format-help-body">
-            <p>用 <code>#</code> 写总标题，<code>##</code> 分章节；要点建议写成「<code>- **概念名称**：具体解释或规范要求</code>」，或「<code>问：... 答：...</code>」，纯本地规则即可稳定抽出问答闪卡与测验题。</p>
+        <div class="panel side-card workflow-card" id="workflowBar" aria-label="使用步骤">
+          <div class="side-head">
+            <h3>三步完成制作</h3>
           </div>
-        </details>
-
-        <div class="btn-row">
-          <button class="btn btn-primary" id="btnConvertDoc" onclick="convertPlainDoc()">自动生成题目与闪卡</button>
-          <button class="btn btn-secondary" id="btnDemoPlainDoc" onclick="loadDemoPlainDoc()">载入示例资料</button>
+          <div class="wf-list">
+            <button type="button" class="wf-step is-active" data-step="1" onclick="switchView('import')">
+              <span class="wf-num">1</span>
+              <span class="wf-body">
+                <span class="wf-title">放入资料或题库</span>
+                <span class="wf-desc">拖拽文件或粘贴正文，自动拆题成卡</span>
+              </span>
+            </button>
+            <button type="button" class="wf-step" data-step="2" onclick="switchView('edit')">
+              <span class="wf-num">2</span>
+              <span class="wf-body">
+                <span class="wf-title">核对题目与闪卡</span>
+                <span class="wf-desc">按章节搜索微调题干、答案与解析</span>
+              </span>
+            </button>
+            <button type="button" class="wf-step" data-step="3" onclick="switchView('quiz')">
+              <span class="wf-num">3</span>
+              <span class="wf-body">
+                <span class="wf-title">在线刷题或导出单文件</span>
+                <span class="wf-desc">直接练习背卡，或导成一个离线 HTML 分享</span>
+              </span>
+            </button>
+          </div>
         </div>
-      </div>
+      </aside>
     </div>
   </section>
 
@@ -183,18 +297,29 @@
 
   <!-- 3. 在线刷题 -->
   <section id="viewQuiz" class="view-section" style="display:none">
-    <div id="quizHomeCard" class="panel">
-      <div id="quizResumeBanner" style="display:none;margin-bottom:14px"></div>
-      <h2 class="sub-heading">一、选择练习章节（可多选）</h2>
+    <div id="quizHomeCard" class="panel quiz-home-panel">
+      <div id="quizResumeBanner" style="display:none;margin-bottom:16px"></div>
+      <div class="section-head-inline">
+        <div>
+          <h2 class="sub-heading">选择练习章节</h2>
+          <p class="section-sub">点击章节卡片勾选要练习的范围，默认已全选</p>
+        </div>
+      </div>
       <div class="subjects-grid" id="quizSubjectList"></div>
-      <h2 class="sub-heading">二、选择练习方式</h2>
+
+      <div class="section-head-inline" style="margin-top:22px">
+        <div>
+          <h2 class="sub-heading">选择练习模式</h2>
+        </div>
+      </div>
       <div class="modes-grid" id="quizModeList"></div>
-      <div class="btn-row" style="margin-top:18px">
-        <button class="btn btn-primary btn-lg" id="btnStartQuiz" onclick="startQuiz()">开始练习</button>
+
+      <div class="quiz-start-footer">
+        <button class="btn btn-primary btn-lg btn-cta" id="btnStartQuiz" onclick="startQuiz()">开始沉浸刷题 →</button>
       </div>
     </div>
 
-    <div id="quizRunCard" class="panel" style="display:none">
+    <div id="quizRunCard" class="panel quiz-stage-panel" style="display:none">
       <div class="quiz-run-top">
         <button class="btn btn-ghost btn-sm" onclick="exitQuizRun()">← 返回选科</button>
         <div class="progress-wrap"><div class="progress-bar"><i id="quizProgressBar"></i></div></div>
@@ -204,25 +329,25 @@
       <div class="q-stem" id="quizQStem"></div>
       <div class="opts-list" id="quizOptsBox"></div>
       <div class="judge-row" id="quizJudgeBox" style="display:none"></div>
-      <button class="btn btn-primary btn-full" id="quizConfirmBtn" style="display:none" onclick="confirmMulti()">确认答案</button>
+      <button class="btn btn-primary btn-full" id="quizConfirmBtn" style="display:none" onclick="confirmMulti()">确认多选答案</button>
       <div class="quiz-feedback" id="quizFeedback"></div>
       <button class="btn btn-dark btn-full" id="quizNextBtn" style="display:none" onclick="nextQuestion()">下一题 →</button>
-      <div class="fc-tip" style="margin-top:12px;text-align:center">快捷键：按 1-4 或 A-D 选答案，回车键确认 / 下一题</div>
+      <div class="kbd-hint">快捷键：<kbd>1-4</kbd> 或 <kbd>A-D</kbd> 选择，<kbd>Enter</kbd> 确认 / 下一题</div>
     </div>
 
-    <div id="quizResultCard" class="panel" style="display:none"></div>
+    <div id="quizResultCard" class="panel quiz-stage-panel" style="display:none"></div>
   </section>
 
   <!-- 4. 闪卡记忆 -->
   <section id="viewFlashcard" class="view-section" style="display:none">
-    <div class="panel">
+    <div class="panel fc-stage-panel">
       <div class="fc-toolbar">
         <div class="fc-filters">
-          <select id="fcSubjectSelect" class="text-input" style="width:auto;min-width:160px" onchange="fcResetAndRender()"></select>
-          <label class="chk-inline"><input type="checkbox" id="fcOnlyUnmastered" onchange="fcResetAndRender()"> 只看未掌握</label>
+          <select id="fcSubjectSelect" class="text-input" style="width:auto;min-width:170px" onchange="fcResetAndRender()"></select>
+          <label class="chip-toggle"><input type="checkbox" id="fcOnlyUnmastered" onchange="fcResetAndRender()"><span>只看未掌握</span></label>
         </div>
         <div class="fc-actions-top">
-          <span class="stat-pill" id="fcProgressPill">已掌握 0 / 0</span>
+          <span class="stat-pill rate" id="fcProgressPill">已掌握 0 / 0</span>
           <button class="btn btn-ghost btn-sm" onclick="shuffleFlashcards()">随机打乱</button>
           <button class="btn btn-ghost btn-sm" onclick="resetFlashcardMastery()">重置进度</button>
         </div>
